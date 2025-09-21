@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travello - Your Next Adventure</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-out;
+        }
+        .animate-fadeInUp {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-container {
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-container {
+            transform: scale(1);
+        }
+        .auth-forms {
+            height: auto; /* Let content determine height */
+            position: relative;
+        }
+        .auth-form {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
+        }
+        .auth-form.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            position: relative;
+        }
+
+        /* Active link styling with an underline */
+        .active-link {
+            position: relative;
+        }
+        .active-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #0ea5e9;
+            border-radius: 9999px;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Main Header -->
+    <header class="bg-white shadow-sm p-4 sticky top-0 z-50 animate-fadeIn">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-3xl font-bold text-sky-600">
+                <a href="home.html">Travello</a>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-lg font-medium">
+                <a href="home.html" class="text-sky-600 transition-colors active-link">Home</a>
+                <a href="destinations.html" class="hover:text-sky-600 transition-colors">Destinations</a>
+                <a href="about.html" class="hover:text-sky-600 transition-colors">About Us</a>
+                <a href="blog.html" class="hover:text-sky-600 transition-colors">Blog</a>
+                <a href="contactus.html" class="hover:text-sky-600 transition-colors">Contact</a>
+            </nav>
+            <div class="space-x-4">
+                <a id="show-login-main-btn" class="bg-sky-500 text-white px-5 py-2 rounded-full font-bold shadow-md hover:bg-sky-600 transition-transform transform hover:scale-105 cursor-pointer">Login</a>
+                <a id="show-register-main-btn" class="bg-sky-600 text-white px-5 py-2 rounded-full font-bold shadow-md hover:bg-sky-700 transition-transform transform hover:scale-105 cursor-pointer">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="bg-sky-500 text-white py-20 md:py-32 text-center relative">
+            <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://images.unsplash.com/photo-1517400323359-54c728522384?q=80&w=2070&auto=format&fit=crop');"></div>
+            <div class="relative container mx-auto px-4 z-10 animate-fadeInUp">
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-4">Your Next Adventure Awaits</h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">Discover breathtaking destinations and book your perfect trip with ease.</p>
+                <a href="#" class="bg-white text-sky-600 px-8 py-4 rounded-full font-bold shadow-xl hover:bg-slate-100 transition-transform transform hover:scale-105">Start Your Journey</a>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="bg-white p-4 -mt-10 md:-mt-12 lg:-mt-14 relative z-20 mx-auto max-w-4xl rounded-xl shadow-lg animate-fadeInUp" style="animation-delay: 0.2s;">
+            <div class="flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-4">
+                <input type="text" id="destination-search" placeholder="Search for a destination..." class="w-full md:flex-1 p-3 rounded-lg border-2 border-slate-200 focus:outline-none focus:border-sky-500 transition-colors">
+                <button id="search-btn" class="w-full md:w-auto bg-slate-800 text-white font-bold p-3 rounded-lg shadow-md hover:bg-slate-900 transition-transform transform hover:scale-105"><i class="fas fa-search mr-2"></i> Search</button>
+            </div>
+        </section>
+        
+        <!-- Featured Destinations -->
+        <section class="py-16 bg-slate-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-extrabold text-center text-slate-800 mb-12 animate-fadeInUp" style="animation-delay: 0.3s;">Top Destinations</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Destination Card 1 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card animate-fadeInUp">
+                        <img src="https://images.unsplash.com/photo-1582266857640-df5075d40909?q=80&w=2070&auto=format&fit=crop" alt="Paris" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Paris, France</h3>
+                            <p class="text-slate-600">The city of love, known for its romantic atmosphere, iconic landmarks, and world-class cuisine.</p>
+                        </div>
+                    </div>
+                    <!-- Destination Card 2 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card animate-fadeInUp" style="animation-delay: 0.2s;">
+                        <img src="https://images.unsplash.com/photo-1478720568461-9f225529f52f?q=80&w=2070&auto=format&fit=crop" alt="Bali" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Bali, Indonesia</h3>
+                            <p class="text-slate-600">A tropical paradise with serene beaches, lush rice terraces, and vibrant spiritual culture.</p>
+                        </div>
+                    </div>
+                    <!-- Destination Card 3 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden card animate-fadeInUp" style="animation-delay: 0.3s;">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2070&auto=format&fit=crop" alt="Kyoto" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Kyoto, Japan</h3>
+                            <p class="text-slate-600">Experience ancient temples, traditional wooden houses, and beautiful cherry blossoms.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Why Choose Us -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-extrabold text-center text-slate-800 mb-12 animate-fadeInUp" style="animation-delay: 0.4s;">Why Choose Travello?</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                    <div class="feature-item p-6 rounded-xl animate-fadeInUp" style="animation-delay: 0.5s;">
+                        <div class="bg-sky-100 text-sky-600 rounded-full p-4 mb-4 inline-block">
+                            <i class="fas fa-map-marked-alt text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Expertly Curated Trips</h3>
+                        <p class="text-slate-600">Our trips are designed by travel experts to offer unique and authentic experiences.</p>
+                    </div>
+                    <div class="feature-item p-6 rounded-xl animate-fadeInUp" style="animation-delay: 0.6s;">
+                        <div class="bg-sky-100 text-sky-600 rounded-full p-4 mb-4 inline-block">
+                            <i class="fas fa-headset text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">24/7 Customer Support</h3>
+                        <p class="text-slate-600">We are always here to help you, before, during, and after your trip, with round-the-clock support.</p>
+                    </div>
+                    <div class="feature-item p-6 rounded-xl animate-fadeInUp" style="animation-delay: 0.7s;">
+                        <div class="bg-sky-100 text-sky-600 rounded-full p-4 mb-4 inline-block">
+                            <i class="fas fa-dollar-sign text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Best Price Guarantee</h3>
+                        <p class="text-slate-600">Find the best deals on flights, hotels, and tours all in one place, ensuring great value for your money.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Main Footer -->
+    <footer class="bg-slate-800 text-white py-12">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1">
+                <h4 class="text-2xl font-bold mb-4">Travello</h4>
+                <p class="text-slate-400">Making your travel dreams a reality.</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4">Explore</h4>
+                <ul class="space-y-2 text-slate-400">
+                    <li><a href="destinations.html" class="hover:text-sky-400 transition-colors">Destinations</a></li>
+                    <li><a href="blog.html" class="hover:text-sky-400 transition-colors">Blog</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4">Company</h4>
+                <ul class="space-y-2 text-slate-400">
+                    <li><a href="about.html" class="hover:text-sky-400 transition-colors">About Us</a></li>
+                    <li><a href="contactus.html" class="hover:text-sky-400 transition-colors">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-sky-400 transition-colors">Careers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4">Follow Us</h4>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-slate-400 hover:text-sky-400 transition-colors"><i class="fab fa-facebook-f text-2xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-sky-400 transition-colors"><i class="fab fa-instagram text-2xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-sky-400 transition-colors"><i class="fab fa-twitter text-2xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-sky-400 transition-colors"><i class="fab fa-youtube text-2xl"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-slate-500 mt-8 pt-4 border-t border-slate-700">
+            <p>&copy; 2025 Travello. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- The Auth Modal - Integrated directly into the homepage -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-container bg-white p-6 md:p-8 rounded-xl shadow-2xl relative w-11/12 max-w-lg">
+            <button class="modal-close-btn absolute top-4 right-4 text-3xl text-gray-500 hover:text-sky-600 transition-colors cursor-pointer">&times;</button>
+            <div class="auth-forms">
+                <!-- Login Form (Original IDs and Names maintained) -->
+                <form id="loginForm" class="auth-form active">
+                    <h2 class="text-3xl font-bold text-slate-800 text-center mb-6">Login to your Tourist ID</h2>
+                    <div class="mb-4">
+                        <label for="tourist_id" class="block text-slate-700 font-semibold mb-2">Tourist ID</label>
+                        <input type="text" id="tourist_id" name="tourist_id" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-6">
+                        <label for="password" class="block text-slate-700 font-semibold mb-2">Password</label>
+                        <input type="password" id="password" name="password" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <button type="submit" class="w-full bg-sky-600 text-white font-bold p-3 rounded-full shadow-md hover:bg-sky-700 transition-transform transform hover:scale-105">Login</button>
+                    <p class="text-center text-slate-600 mt-4">Don't have an account? <a href="#" id="show-register-btn" class="text-sky-600 font-bold hover:underline cursor-pointer">Register here</a></p>
+                    <div id="loginResult" class="form-message hidden mt-4 p-3 rounded-lg text-center font-medium"></div>
+                </form>
+
+                <!-- Registration Form -->
+                <form id="regForm" class="auth-form">
+                    <h2 class="text-3xl font-bold text-slate-800 text-center mb-6">Tourist Digital ID Registration</h2>
+                    <div class="mb-4">
+                        <label for="full_name" class="block text-slate-700 font-semibold mb-2">Full Name</label>
+                        <input type="text" id="full_name" name="full_name" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-4">
+                        <label for="id_doc" class="block text-slate-700 font-semibold mb-2">ID Document</label>
+                        <input type="file" id="id_doc" name="id_doc" required class="w-full p-2 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-4">
+                        <label for="photo" class="block text-slate-700 font-semibold mb-2">Upload Photo</label>
+                        <input type="file" id="photo" name="photo" class="w-full p-2 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-4">
+                        <label for="destination" class="block text-slate-700 font-semibold mb-2">Destination</label>
+                        <input type="text" id="destination" name="destination" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-4">
+                        <label for="start_date" class="block text-slate-700 font-semibold mb-2">Start Date</label>
+                        <input type="date" id="start_date" name="start_date" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-4">
+                        <label for="end_date" class="block text-slate-700 font-semibold mb-2">End Date</label>
+                        <input type="date" id="end_date" name="end_date" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-4">
+                        <label for="emergency1" class="block text-slate-700 font-semibold mb-2">Emergency Contact 1</label>
+                        <input type="tel" id="emergency1" name="emergency1" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-6">
+                        <label for="emergency2" class="block text-slate-700 font-semibold mb-2">Emergency Contact 2</label>
+                        <input type="tel" id="emergency2" name="emergency2" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <button type="submit" class="w-full bg-sky-600 text-white font-bold p-3 rounded-full shadow-md hover:bg-sky-700 transition-transform transform hover:scale-105">Generate Digital ID</button>
+                    <p class="text-center text-slate-600 mt-4">Already have an account? <a href="#" id="show-login-btn" class="text-sky-600 font-bold hover:underline cursor-pointer">Login here</a></p>
+                    <div id="result" class="form-message hidden mt-4 p-3 rounded-lg text-center font-medium"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Inline JavaScript -->
+    <script>
+        const authModal = document.getElementById('auth-modal');
+        const showLoginMainBtn = document.getElementById('show-login-main-btn');
+        const showRegisterMainBtn = document.getElementById('show-register-main-btn');
+        const modalCloseBtn = document.querySelector('.modal-close-btn');
+        const showLoginBtn = document.getElementById('show-login-btn');
+        const showRegisterBtn = document.getElementById('show-register-btn');
+        
+        const loginForm = document.getElementById('loginForm');
+        const regForm = document.getElementById('regForm');
+        
+        // Show the modal
+        function showModal(formToShow) {
+            authModal.classList.add('active');
+            loginForm.classList.remove('active');
+            regForm.classList.remove('active');
+            formToShow.classList.add('active');
+        }
+
+        // Hide the modal
+        function hideModal() {
+            authModal.classList.remove('active');
+        }
+
+        // Event listeners for opening modal
+        showLoginMainBtn.addEventListener('click', () => showModal(loginForm));
+        showRegisterMainBtn.addEventListener('click', () => showModal(regForm));
+        
+        // Event listeners for switching forms inside modal
+        showLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showModal(loginForm);
+        });
+        showRegisterBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showModal(regForm);
+        });
+        
+        // Event listener for closing modal
+        modalCloseBtn.addEventListener('click', hideModal);
+        authModal.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) {
+                hideModal();
+            }
+        });
+
+        // Handle form submissions (placeholder)
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const loginResult = document.getElementById('loginResult');
+            loginResult.textContent = 'Login successful!';
+            loginResult.classList.remove('hidden', 'bg-red-200', 'text-red-700');
+            loginResult.classList.add('bg-green-200', 'text-green-700');
+            loginResult.style.display = 'block';
+            
+            setTimeout(() => {
+                hideModal();
+                loginResult.style.display = 'none';
+            }, 2000);
+        });
+
+        regForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = 'Registration successful! Your digital ID is being generated.';
+            resultDiv.classList.remove('hidden', 'bg-red-200', 'text-red-700');
+            resultDiv.classList.add('bg-green-200', 'text-green-700');
+            resultDiv.style.display = 'block';
+
+            setTimeout(() => {
+                hideModal();
+                resultDiv.style.display = 'none';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

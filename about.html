@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travello - About Us</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Custom Stylesheet */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-container {
+            position: relative;
+            transform: scale(0.95);
+            opacity: 0;
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .auth-forms {
+            transition: height 0.3s ease-in-out;
+        }
+
+        .auth-form {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            transition: opacity 0.3s ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .auth-form.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Active link styling with an underline */
+        .active-link {
+            position: relative;
+        }
+        .active-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #0ea5e9;
+            border-radius: 9999px;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    
+    <!-- Main Header -->
+    <header class="bg-white shadow-sm p-4 sticky top-0 z-50 animate-fadeIn">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-3xl font-bold text-sky-600">
+                <a href="home.html">Travello</a>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-lg font-medium">
+                <a href="home.html" class="hover:text-sky-600 transition-colors">Home</a>
+                <a href="destinations.html" class="hover:text-sky-600 transition-colors">Destinations</a>
+                <a href="about.html" class="text-sky-600 transition-colors active-link">About Us</a>
+                <a href="blog.html" class="hover:text-sky-600 transition-colors">Blog</a>
+                <a href="contactus.html" class="hover:text-sky-600 transition-colors">Contact</a>
+            </nav>
+            <div class="space-x-4">
+                <a id="show-login-main-btn" class="bg-sky-500 text-white px-5 py-2 rounded-full font-bold shadow-md hover:bg-sky-600 transition-transform transform hover:scale-105 cursor-pointer">Login</a>
+                <a id="show-register-main-btn" class="bg-sky-600 text-white px-5 py-2 rounded-full font-bold shadow-md hover:bg-sky-700 transition-transform transform hover:scale-105 cursor-pointer">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-16">
+        <div class="container mx-auto px-4">
+            <h1 class="text-5xl font-extrabold text-center text-slate-800 mb-12 animate-fadeInUp">About Travello</h1>
+            <div class="bg-white p-8 rounded-xl shadow-lg mb-8 animate-fadeInUp" style="animation-delay: 0.2s;">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Our Story</h2>
+                <p class="text-slate-600 leading-relaxed">Travello was founded with a simple vision: to make the world accessible to everyone. We believe that travel is more than just visiting a new place; it's about experiencing new cultures, meeting new people, and creating memories that last a lifetime. Our journey began in a small office with a big idea, and today, we are proud to be a trusted name in the travel industry, helping thousands of adventurers find their perfect trip.</p>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-lg mb-8 animate-fadeInUp" style="animation-delay: 0.4s;">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Our Mission</h2>
+                <p class="text-slate-600 leading-relaxed">Our mission is to provide seamless, personalized, and unforgettable travel experiences. We strive to be a one-stop-shop for all your travel needs, offering a wide range of curated destinations, reliable booking services, and round-the-clock customer support. We are committed to sustainable and responsible tourism, ensuring that our adventures benefit local communities and preserve the natural beauty of the destinations we love.</p>
+            </div>
+            <div class="bg-white p-8 rounded-xl shadow-lg animate-fadeInUp" style="animation-delay: 0.6s;">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Our Team</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center card">
+                        <img src="https://placehold.co/200x200/e2e8f0/64748b?text=Jane" alt="Team Member Jane" class="w-32 h-32 mx-auto rounded-full mb-4 object-cover">
+                        <h3 class="text-xl font-bold text-slate-800">Jane Doe</h3>
+                        <p class="text-slate-600">CEO & Founder</p>
+                    </div>
+                    <div class="text-center card" style="animation-delay: 0.2s;">
+                        <img src="https://placehold.co/200x200/e2e8f0/64748b?text=John" alt="Team Member John" class="w-32 h-32 mx-auto rounded-full mb-4 object-cover">
+                        <h3 class="text-xl font-bold text-slate-800">John Smith</h3>
+                        <p class="text-slate-600">Chief Marketing Officer</p>
+                    </div>
+                    <div class="text-center card" style="animation-delay: 0.4s;">
+                        <img src="https://placehold.co/200x200/e2e8f0/64748b?text=Emily" alt="Team Member Emily" class="w-32 h-32 mx-auto rounded-full mb-4 object-cover">
+                        <h3 class="text-xl font-bold text-slate-800">Emily Clark</h3>
+                        <p class="text-slate-600">Lead Travel Curator</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Main Footer -->
+    <footer class="bg-slate-800 text-white py-12">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1">
+                <h4 class="text-2xl font-bold mb-4">Travello</h4>
+                <p class="text-slate-400">Making your travel dreams a reality.</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4">Explore</h4>
+                <ul class="space-y-2 text-slate-400">
+                    <li><a href="destinations.html" class="hover:text-sky-400 transition-colors">Destinations</a></li>
+                    <li><a href="blog.html" class="hover:text-sky-400 transition-colors">Blog</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4">Company</h4>
+                <ul class="space-y-2 text-slate-400">
+                    <li><a href="about.html" class="hover:text-sky-400 transition-colors">About Us</a></li>
+                    <li><a href="contactus.html" class="hover:text-sky-400 transition-colors">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-sky-400 transition-colors">Careers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4">Follow Us</h4>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-slate-400 hover:text-sky-400 transition-colors"><i class="fab fa-facebook-f text-2xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-sky-400 transition-colors"><i class="fab fa-instagram text-2xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-sky-400 transition-colors"><i class="fab fa-twitter text-2xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-sky-400 transition-colors"><i class="fab fa-youtube text-2xl"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-slate-500 mt-8 pt-4 border-t border-slate-700">
+            <p>&copy; 2025 Travello. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Shared Modal and JS Logic -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-container bg-white p-6 md:p-8 rounded-xl shadow-2xl relative w-11/12 max-w-lg">
+            <button class="modal-close-btn absolute top-4 right-4 text-3xl text-gray-500 hover:text-sky-500 transition-colors">&times;</button>
+            <div class="auth-forms relative">
+                <form id="loginForm" class="auth-form active">
+                    <h2 class="text-3xl font-bold text-slate-800 text-center mb-6">Login to your Tourist ID</h2>
+                    <div class="mb-4">
+                        <label for="tourist_id" class="block text-slate-700 font-semibold mb-2">Tourist ID</label>
+                        <input type="text" id="tourist_id" name="tourist_id" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-6">
+                        <label for="password" class="block text-slate-700 font-semibold mb-2">Password</label>
+                        <input type="password" id="password" name="password" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <button type="submit" class="w-full bg-sky-600 text-white font-bold p-3 rounded-full shadow-md hover:bg-sky-700 transition-transform transform hover:scale-105">Login</button>
+                    <p class="text-center text-slate-600 mt-4">Don't have an account? <a href="#" id="show-register-btn" class="text-sky-600 font-bold hover:underline">Register here</a></p>
+                    <div id="loginResult" class="form-message hidden mt-4 p-3 rounded-lg text-center font-medium"></div>
+                </form>
+                <form id="regForm" class="auth-form overflow-y-auto max-h-[30rem]">
+                    <h2 class="text-3xl font-bold text-slate-800 text-center mb-6">Tourist Digital ID Registration</h2>
+                    <div class="mb-4">
+                        <label for="id_doc" class="block text-slate-700 font-semibold mb-2">ID Document</label>
+                        <input type="file" id="id_doc" name="id_doc" required class="w-full p-2 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-4">
+                        <label for="photo" class="block text-slate-700 font-semibold mb-2">Upload Photo</label>
+                        <input type="file" id="photo" name="photo" class="w-full p-2 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-4">
+                        <label for="destination" class="block text-slate-700 font-semibold mb-2">Destination</label>
+                        <input type="text" id="destination" name="destination" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-4">
+                        <label for="start_date" class="block text-slate-700 font-semibold mb-2">Start Date</label>
+                        <input type="date" id="start_date" name="start_date" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-4">
+                        <label for="end_date" class="block text-slate-700 font-semibold mb-2">End Date</label>
+                        <input type="date" id="end_date" name="end_date" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-4">
+                        <label for="emergency1" class="block text-slate-700 font-semibold mb-2">Emergency Contact 1</label>
+                        <input type="tel" id="emergency1" name="emergency1" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <div class="mb-6">
+                        <label for="emergency2" class="block text-slate-700 font-semibold mb-2">Emergency Contact 2</label>
+                        <input type="tel" id="emergency2" name="emergency2" required class="w-full p-3 rounded-lg border border-gray-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-colors">
+                    </div>
+                    <button type="submit" class="w-full bg-sky-600 text-white font-bold p-3 rounded-full shadow-md hover:bg-sky-700 transition-transform transform hover:scale-105">Generate Digital ID</button>
+                    <p class="text-center text-slate-600 mt-4">Already have an account? <a href="#" id="show-login-btn" class="text-sky-600 font-bold hover:underline">Login here</a></p>
+                    <div id="result" class="form-message hidden mt-4 p-3 rounded-lg text-center font-medium"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const authModal = document.getElementById('auth-modal');
+        const loginForm = document.getElementById('loginForm');
+        const regForm = document.getElementById('regForm');
+        const showLoginMainBtn = document.getElementById('show-login-main-btn');
+        const showRegisterMainBtn = document.getElementById('show-register-main-btn');
+        const showLoginBtn = document.getElementById('show-login-btn');
+        const showRegisterBtn = document.getElementById('show-register-btn');
+        const closeModalBtn = authModal.querySelector('.modal-close-btn');
+
+        // Function to show/hide messages
+        function showMessage(element, message, type = 'success') {
+            element.textContent = message;
+            element.classList.remove('hidden', 'success', 'error');
+            element.classList.add('show', type);
+            // Hide the message after a few seconds
+            setTimeout(() => {
+                element.classList.remove('show');
+                element.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Function to toggle between forms
+        function showLoginForm() {
+            loginForm.classList.add('active');
+            regForm.classList.remove('active');
+            // Adjust modal height for login form
+            document.querySelector('.auth-forms').style.height = `${loginForm.offsetHeight}px`;
+        }
+
+        function showRegForm() {
+            regForm.classList.add('active');
+            loginForm.classList.remove('active');
+            // Adjust modal height for registration form
+            document.querySelector('.auth-forms').style.height = `${regForm.offsetHeight}px`;
+        }
+        
+        // Modal event listeners
+        showLoginMainBtn.addEventListener('click', () => {
+            authModal.classList.add('active');
+            showLoginForm();
+        });
+
+        showRegisterMainBtn.addEventListener('click', () => {
+            authModal.classList.add('active');
+            showRegForm();
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            authModal.classList.remove('active');
+        });
+
+        authModal.addEventListener('click', (e) => {
+            if (e.target === authModal) {
+                authModal.classList.remove('active');
+            }
+        });
+
+        showLoginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showLoginForm();
+        });
+
+        showRegisterBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showRegForm();
+        });
+
+        // Form submission handlers (placeholder functions)
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const loginResultDiv = document.getElementById('loginResult');
+            showMessage(loginResultDiv, "Login functionality is not implemented yet.", 'success');
+        });
+
+        regForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const regResultDiv = document.getElementById('result');
+            showMessage(regResultDiv, "Registration functionality is not implemented yet.", 'success');
+        });
+
+        // Set initial form height
+        window.addEventListener('DOMContentLoaded', () => {
+            // Wait for the DOM to be fully loaded before setting initial height
+            showLoginForm();
+        });
+    </script>
+</body>
+</html>
